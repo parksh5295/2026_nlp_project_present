@@ -1,0 +1,104 @@
+{
+  "n": 155,
+  "targets": {
+    "kice_text": {
+      "gold": "CSAT",
+      "n": 30
+    },
+    "hakpyeong_text": {
+      "gold": "CSAT",
+      "n": 25
+    },
+    "pro_text": {
+      "gold": "NONCSAT",
+      "n": 30
+    },
+    "saningong_text": {
+      "gold": "NONCSAT",
+      "n": 25
+    },
+    "casual_text": {
+      "gold": "NONCSAT",
+      "n": 15
+    },
+    "csat_image": {
+      "gold": "CSAT",
+      "n": 15
+    },
+    "noncsat_image": {
+      "gold": "NONCSAT",
+      "n": 15
+    }
+  },
+  "realized": {
+    "kice_text": 30,
+    "hakpyeong_text": 25,
+    "pro_text": 30,
+    "saningong_text": 25,
+    "casual_text": 15,
+    "csat_image": 15,
+    "noncsat_image": 15
+  },
+  "gold": {
+    "CSAT": 70,
+    "NONCSAT": 85
+  },
+  "type": {
+    "text": 125,
+    "image": 30
+  },
+  "provisional": 0,
+  "ambiguous": 0,
+  "gaps": [
+    {
+      "slot": "mopyeong_text",
+      "want": "모평 평가용 회차 (권장: 26-06) 15문항",
+      "got": "없음 — 26-09는 pool 전량. 9월을 dev로 옮기면 CSAT 학습량 감소"
+    }
+  ],
+  "saningong_holdout_ids": [
+    "saningong_5083820",
+    "saningong_5210988",
+    "saningong_5250970",
+    "saningong_5206692",
+    "saningong_5202913",
+    "saningong_5204383",
+    "saningong_5225724",
+    "saningong_5219125",
+    "saningong_5214728",
+    "saningong_5212262",
+    "saningong_5209079",
+    "saningong_5207626",
+    "saningong_5206817",
+    "saningong_5206691",
+    "saningong_5015855",
+    "saningong_5210989",
+    "saningong_5181601",
+    "saningong_5250969",
+    "saningong_5202923",
+    "saningong_5204600",
+    "saningong_5204388",
+    "saningong_5207773",
+    "saningong_5140402",
+    "saningong_5208522",
+    "saningong_5280724",
+    "saningong_5011152;",
+    "saningong_5011154;",
+    "saningong_5011156;",
+    "saningong_5204501;"
+  ],
+  "pool_kice_years": [
+    "2021",
+    "2022",
+    "2025",
+    "2026"
+  ],
+  "dev_kice_years": [
+    "2027"
+  ],
+  "monk_cast": {
+    "mopyeong_pool": "data/monk-cast/26-09 (source=mopyeong_2026_09)",
+    "hakpyeong_dev": "data/monk-cast/26-10 (source=hakpyeong_2026_10)",
+    "mopyeong_dev": "MISSING (need 26-06)"
+  }
+}

@@ -1,0 +1,6 @@
+openai>=1.66,<3
+numpy>=1.24,<2
+# Pinned: models/stacker.joblib was saved with 1.9.1. Other sklearn versions
+# silently fall back to heuristics (see csatgate/stacker.py predict_p). Python 3.11+.
+scikit-learn==1.9.1
+joblib>=1.3

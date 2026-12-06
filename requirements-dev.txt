@@ -1,0 +1,17 @@
+# Development-only dependencies (training, dataset collection, OCR, evaluation).
+# The submission runtime needs only requirements.txt.
+-r requirements.txt
+# dataset collection (train/build_dataset.py):
+datasets>=2.14
+huggingface_hub>=0.23
+pypdf>=4.0
+pymupdf>=1.24
+# encoder voter / fine-tuning (train/train_encoder.py):
+torch>=2.1
+transformers>=4.40
+accelerate>=0.27
+# Local OCR and image layout (csatgate/ocr.py, csatgate/choice_layout.py):
+paddlepaddle==2.6.2
+paddleocr==2.7.3
+opencv-python-headless>=4.5,<=4.6.0.66
+pillow

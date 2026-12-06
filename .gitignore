@@ -1,0 +1,18 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.pyc
+*.zip
+.factchat_cache/*
+!.factchat_cache/extracts_frozen_v14.jsonl
+!.factchat_cache/extracts_frozen_T3V6.jsonl
+!.factchat_cache/extracts_train_T3V6.jsonl
+# do not ship private holdouts / backups
+data/holdout*/
+data/pool_images/
+backups/
+results/
+artifacts/run_manifests/
+*.log
