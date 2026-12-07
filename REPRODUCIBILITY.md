@@ -42,6 +42,33 @@
 
 커맨드: `eval/experiments/README.md`.
 
+## 3b. 데이터 충분성 / 연도 선별 (§5.5 · §9.4)
+
+가정: 같은 교육과정·형식 하의 연도는 내용만 다르고, 이 시스템이 읽는 피처에서는 거의 같다 → pool에 넣는 연도 선택이 그 가정에 의존했다.
+
+| 실험 | 재현 | 스크립트 | 비고 |
+|------|------|----------|------|
+| 조판 연도 프로브 (채널 진단) | ✅ | `eval/year_probe.py` | CSAT/NONCSAT 조판 프로브와 같은 피처, 표적만 연도. 교차·동일 체제 모두 ≈우연 → **조판은 체제 채널이 아님** |
+| 추출 필드 연도 프로브 | ✅ | `eval/year_probe_fields.py` | kNN 피처 제외, `StratifiedGroupKFold`+OOF **AUC**, 라벨 셔플 귀무. 양성(CSAT vs CPA) AUC≈1; 연도 쌍은 우연 초과 분리 없음. **폴드 mean accuracy(16%대)는 쓰지 말 것** |
+| 연도 전이 ablation | ✅ | `eval/year_transfer_ablation.py` | train CSAT를 2022 / 2026 / 둘 다로 필터 → frozen 게이트 **0.983 동점** (예측 298/300 일치). **주장의 직접 증거** |
+| 2021-only 전이 | 💰→✅ | 위 + `extracts_train_T3V6_plus_2021` | pool kice_2021 추출 후. 예: frozen **0.977** (−2/300), 오답 집합 이동 |
+
+```bash
+# 추출 필드 프로브 (권장, 0원)
+python eval/year_probe_fields.py --modality all --n-perm 1000 --n-seeds 5
+
+# 연도 전이 (0원; T3V6 train 캐시 필요)
+python eval/year_transfer_ablation.py \
+  --train-items data/train_sample_300.jsonl \
+  --train-cache .factchat_cache/extracts_train_T3V6.jsonl \
+  --eval-items data/frozen_eval.jsonl \
+  --eval-cache .factchat_cache/extracts_frozen_v14.jsonl \
+  --csat-years 2022 \
+  --out-dir /tmp/year_ablation/2022
+```
+
+해석 요약: **같은 분포(같은 체제 연도)를 늘리는 것은 무효**(B). 성능이 움직인 확장은 **빈 영역을 메운 경우**(예: 선지 없는 CSAT 변형, §7.13)에 한정. 평가셋 574 확장은 신뢰구간 폭 문제라 별축.
+
 ## 4. 비용
 
 | 항목 | 재현 |

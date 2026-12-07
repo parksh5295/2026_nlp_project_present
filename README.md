@@ -23,6 +23,7 @@
 | **Submission pack** | `python scripts/make_submission.py` (옵션 `--zip`) |
 | **Repro matrix** | `REPRODUCIBILITY.md` |
 | **Deferred re-runs** | `eval/experiments/` (§9.4 등 당시 미측정 → 다시 돌리는 경로) |
+| **Data sufficiency (year)** | `eval/year_probe_fields.py`, `eval/year_transfer_ablation.py` — §5.5 연도 선별 가정 검증 (아래) |
 
 ---
 
@@ -331,6 +332,16 @@ python train/build_pool_images.py --replace-images --csat 200 --noncsat 200 --se
 python train/make_frozen_eval.py --seed 0   # 산출 후 frozen 수정 금지
 
 python eval/layout_probe.py --data data/frozen_eval.jsonl
+
+# Data sufficiency / year selection (§5.5, §9.4) — zero-cost if caches present
+python eval/year_probe_fields.py --modality all --n-perm 1000 --n-seeds 5
+python eval/year_transfer_ablation.py \
+  --train-items data/train_sample_300.jsonl \
+  --train-cache .factchat_cache/extracts_train_T3V6.jsonl \
+  --eval-items data/frozen_eval.jsonl \
+  --eval-cache .factchat_cache/extracts_frozen_v14.jsonl \
+  --csat-years 2022 --out-dir /tmp/year_ablation/2022
+# Details: REPRODUCIBILITY.md §3b, eval/experiments/README.md
 
 python train/train_encoder.py --tfidf-only --data data/train_pool.jsonl
 
